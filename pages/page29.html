@@ -139,6 +139,7 @@
         .wrong-input { background-color: #f8d7da; border-color: #dc3545; }
         .ans-hint { font-size: 10px; color: #27ae60; font-weight: bold; }
     </style>
+<script src="../js/sound.js"></script>
 </head>
 <body>
 
@@ -176,7 +177,7 @@
         <!-- 2. SVG Histogram Section -->
         <p style="margin: 2px 0;font-size:14px"><b>(ii) ජාලරේඛය:</b> රේඛා කැපෙන තැන්වල මුලු 4ක් ක්ලික් කර තීරුව සාදන්න.</p>
         <div class="svg-container">
-            <svg id="gridSvg" width="350" height="150">
+            <svg id="gridSvg" data-snd="note" width="350" height="150">
                 <g id="gridLines"></g>
                 <g id="axes"></g>
                 <g id="labels" font-size="8" fill="#333"></g>
