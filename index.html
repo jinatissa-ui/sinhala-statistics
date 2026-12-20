@@ -220,7 +220,13 @@ function cls() { window.close(); }
 
 // PWA: offline සහ ෆෝන් එකට ස්ථාපනය
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  window.addEventListener('load', function () {
+    var workerUrl = new URL('./sw.js', location.href);
+    var appScope = new URL('./', location.href);
+    navigator.serviceWorker.register(workerUrl.href, { scope: appScope.pathname }).catch(function (error) {
+      console.error('Offline support could not be started:', error);
+    });
+  });
 }
 var installEvt = null;
 window.addEventListener('beforeinstallprompt', function (e) {
